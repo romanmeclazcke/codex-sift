@@ -19,6 +19,8 @@ Codex Sift uses TypeSafe Jev to classify a redacted excerpt of each user turn. T
 - [Homepage](${SITE_URL}/): how routing works and installation.
 - [Reduce token usage in Codex CLI](${SITE_URL}/guides/en): model selection, context and measurement.
 - [Reducir el consumo de Codex CLI](${SITE_URL}/guides/es): guide in Spanish.
+- [Setup guide](${SITE_URL}/guides/en/setup): installation, doctor and routing verification.
+- [Setup guide in Spanish](${SITE_URL}/guides/es/setup): instalación y verificación.
 - [Manual model switching vs Codex Sift](${SITE_URL}/compare): how to choose between workflows.
 - [npm package](https://www.npmjs.com/package/codex-sift): install with \`npx codex-sift setup\`, then run \`npx codex-sift\`.
 - [Source repository](https://github.com/romanmeclazcke/codex-sift): code and MIT license.
