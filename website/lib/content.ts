@@ -14,6 +14,13 @@ export const CODEX_URL = "https://developers.openai.com/codex";
 /** Public site origin. Override with NEXT_PUBLIC_SITE_URL when you deploy. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://codex-sift.vercel.app";
 
+export const SOCIAL_CARD = {
+  url: "/social-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Codex Sift, open-source model routing for Codex CLI",
+};
+
 export const AUTHOR = {
   name: "Roman Meclazcke",
   url: "https://github.com/romanmeclazcke",

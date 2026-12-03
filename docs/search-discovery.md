@@ -25,3 +25,10 @@ La guía responde primero cómo mirar el consumo y luego cómo reducirlo. Mantie
 - [Uso de Codex con ChatGPT](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
 - [Google Search y búsqueda generativa](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Bing AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)
+
+## Distribución del launch film
+
+- Video: `video/Codex-Sift-Launch-Film-v3.mp4` (29 segundos).
+- Destino para X: [guía de instalación con UTM](https://codex-sift.vercel.app/guides/en/setup?utm_source=x&utm_medium=organic_social&utm_campaign=codex_sift_launch&utm_content=launch_film).
+- Copy propuesto: “Fixing a typo and planning a production migration should not use the same model. Codex Sift routes each task inside Codex CLI. In our repository benchmark, it used 51.7% fewer total input and output tokens across 9 runs per strategy compared with a fixed model.”
+- Medí visitas de la campaña y, por separado, los eventos de copia y clic a npm de la guía. Confirmá en el panel si es posible atribuir cada evento a la campaña antes de calcular una tasa por publicación.

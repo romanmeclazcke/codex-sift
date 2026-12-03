@@ -3,7 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { AUTHOR, SITE_URL } from "@/lib/content";
+import { AUTHOR, SITE_URL, SOCIAL_CARD } from "@/lib/content";
 import "./globals.css";
 
 const title = "Codex Sift — Model router for the Codex CLI";
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
+    images: [SOCIAL_CARD],
     type: "website",
     locale: "en_US",
     url: SITE_URL,
@@ -50,6 +51,7 @@ export const metadata: Metadata = {
     description,
   },
   twitter: {
+    images: [SOCIAL_CARD],
     card: "summary_large_image",
     title,
     description,

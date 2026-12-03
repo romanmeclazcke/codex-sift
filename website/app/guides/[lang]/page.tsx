@@ -1,3 +1,4 @@
+import { SOCIAL_CARD } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleJsonLd } from "@/components/JsonLd";
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: GuideProps): Promise<Metadata
       canonical: url,
       languages: { en: "/guides/en", es: "/guides/es", "x-default": "/guides/en" },
     },
-    openGraph: { title, description, url, type: "article", locale: lang === "es" ? "es_AR" : "en_US" },
-    twitter: { card: "summary", title, description },
+    openGraph: { images: [SOCIAL_CARD], title, description, url, type: "article", locale: lang === "es" ? "es_AR" : "en_US" },
+    twitter: { images: [SOCIAL_CARD], card: "summary_large_image", title, description },
   };
 }
 

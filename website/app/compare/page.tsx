@@ -3,7 +3,7 @@ import Link from "next/link";
 import { InstallActions } from "@/components/InstallActions";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { CLI_COMPARISON } from "@/lib/benchmark-data";
-import { POLICY_URL } from "@/lib/content";
+import { POLICY_URL, SOCIAL_CARD } from "@/lib/content";
 
 const title = "Manual Codex model switching vs Codex Sift";
 const description = "Compare switching models with /model, using one model for a session, and choosing automatically for each Codex CLI turn.";
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/compare" },
-  openGraph: { title, description, url: "/compare", type: "article" },
-  twitter: { title, description, card: "summary" },
+  openGraph: { images: [SOCIAL_CARD], title, description, url: "/compare", type: "article" },
+  twitter: { images: [SOCIAL_CARD], title, description, card: "summary_large_image" },
 };
 
 export default function Compare() {

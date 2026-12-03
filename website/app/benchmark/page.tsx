@@ -4,7 +4,7 @@ import tasks from "@/.generated/tasks.json";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { InstallActions } from "@/components/InstallActions";
 import { CLI_COMPARISON, ROUTING_BENCHMARK as routing, TASK_COMPLETION, TOKEN_RESULT, date } from "@/lib/benchmark-data";
-import { POLICY_URL, REPORT_URL, REPO_URL } from "@/lib/content";
+import { POLICY_URL, REPORT_URL, REPO_URL, SOCIAL_CARD } from "@/lib/content";
 
 const title = "Codex CLI routing and task completion benchmarks";
 const description = TOKEN_RESULT ?? "Compare Codex Sift with a fixed model on repository tasks, short CLI questions and a routing workload.";
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/benchmark" },
-  openGraph: { title, description, url: "/benchmark" },
-  twitter: { card: "summary", title, description },
+  openGraph: { images: [SOCIAL_CARD], title, description, url: "/benchmark" },
+  twitter: { images: [SOCIAL_CARD], card: "summary_large_image", title, description },
 };
 
 function seconds(milliseconds: number | null) {
@@ -79,12 +79,53 @@ npm run benchmark:tasks -- --live --out reports/task-completion.json`}</pre>
   );
 }
 
+function BenchmarkSummary() {
+  const { summary, setup } = TASK_COMPLETION;
+  const manual = CLI_COMPARISON.strategies.find(({ id }) => id === "manual");
+  const sift = CLI_COMPARISON.strategies.find(({ id }) => id === "sift");
+  return (
+    <section className="space-y-3" aria-labelledby="results-summary">
+      <h2 id="results-summary" className="text-2xl font-semibold">Results at a glance</h2>
+      <div className="overflow-x-auto">
+        <table className={tableStyles}>
+          <thead className="bg-wash">
+            <tr><th scope="col">Result</th><th scope="col">Sample and comparison</th><th scope="col">Raw data</th></tr>
+          </thead>
+          <tbody>
+            {TOKEN_RESULT && summary && setup && (
+              <tr>
+                <th scope="row" className="font-medium">{TOKEN_RESULT}</th>
+                <td>{tasks.length} repository tasks, {summary.sift.trials} runs per strategy. Sift live proxy vs. fixed {setup.fixed.model}.</td>
+                <td><a className="underline" href={`${REPO_URL}/blob/main/reports/task-completion.json`}>Task runs</a></td>
+              </tr>
+            )}
+            <tr>
+              <th scope="row" className="font-medium">{routing.saved}% lower estimated relative quota, in policy-weighted units.</th>
+              <td>{routing.turns} requests. Sift routing vs. always forge.</td>
+              <td><a className="underline" href={`${REPO_URL}/blob/main/reports/e2e-routing.json`}>Routing decisions</a></td>
+            </tr>
+            {manual && sift && (
+              <tr>
+                <th scope="row" className="font-medium">{sift.correct}/{sift.count} exact answers with Sift-selected models and {manual.correct}/{manual.count} with manual selection.</th>
+                <td>{CLI_COMPARISON.tasks} short questions. One pass per strategy.</td>
+                <td><a className="underline" href={`${REPO_URL}/blob/main/reports/model-comparison.json`}>CLI results</a></td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm text-muted">The token count includes cached input. The quota estimate uses policy weights. Neither figure measures billed cost.</p>
+    </section>
+  );
+}
+
 export default function Benchmark() {
   return (
     <main className="mx-auto max-w-3xl space-y-10 px-5 py-12">
       <ArticleJsonLd path="/benchmark" title={title} description={description} language="en" />
       <Link href="/">Codex Sift</Link>
       <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
+      <BenchmarkSummary />
       <TaskCompletion />
       <section className="space-y-4" id="routing">
         <h2 className="text-2xl font-semibold">Estimated quota from routing</h2>
