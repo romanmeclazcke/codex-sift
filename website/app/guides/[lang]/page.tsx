@@ -57,6 +57,7 @@ export default async function Guide({ params }: GuideProps) {
         <InstallActions page={`guide-${lang}`} spanish={spanish} />
         <div className="flex flex-col gap-3">
           <Link className="underline" href={`/guides/${lang}/setup`}>{spanish ? "Instalar y configurar Codex Sift" : "Install and configure Codex Sift"}</Link>
+          <a className="underline" href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">{spanish ? "Comandos oficiales de Codex CLI (en inglés)" : "Official Codex CLI commands"}</a>
           <Link className="underline" href="/benchmark">{guide.benchmark}</Link>
           <Link className="underline" href="/compare" hrefLang="en">{spanish ? "Comparar selección manual y Codex Sift (en inglés)" : "Compare manual model switching with Codex Sift"}</Link>
           <a className="underline" href={spanish ? "https://chatgpt.com/es-ES/codex/pricing/" : "https://chatgpt.com/codex/pricing/"}>{spanish ? "Precios y uso de Codex (OpenAI)" : "Codex pricing and usage (OpenAI)"}</a>
