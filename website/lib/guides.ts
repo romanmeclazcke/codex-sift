@@ -9,7 +9,7 @@ const completeInput = fixed.input.total !== null && sift.input.total !== null
 export const guides = {
   en: {
     title: "How to reduce token usage in Codex CLI",
-    description: "Use the right model for each task, keep context focused, and compare manual model selection with Codex Sift.",
+    description: "Check Codex CLI token usage and limits, reduce context and reasoning effort where it makes sense, and compare manual model selection with Codex Sift.",
     intro: "Start by matching the model and reasoning effort to the task. A file explanation, a small rename, and a cross-repo migration have different requirements. Keep the stronger model for tasks where additional reasoning is worth the usage.",
     sections: [
       ["Choose a model by task", "For a lookup or a small edit, try a lighter model first. For routine implementation, use a model that can finish the change and run its tests. For difficult debugging or a migration with production risk, choose a stronger model. In a native Codex CLI session, use /model to choose among the available options."],
