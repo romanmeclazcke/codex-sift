@@ -22,7 +22,7 @@ export const guides = {
   },
   es: {
     title: "Cómo reducir el consumo de tokens en Codex CLI",
-    description: "Elegí el modelo según la tarea, acotá el contexto y compará la selección manual con Codex Sift.",
+    description: "Consultá el consumo de tokens y los límites de Codex CLI, ajustá el contexto y el modelo, y compará la selección manual con Codex Sift.",
     intro: "Empezá por ajustar el modelo y el esfuerzo de razonamiento a la tarea. Explicar un archivo, renombrar una función y migrar varios repos requieren distintos niveles de razonamiento. Reservá el modelo más potente para las tareas que lo justifican.",
     sections: [
       ["Elegí el modelo según la tarea", "Para una consulta o un cambio chico, probá primero un modelo liviano. Para una implementación habitual, elegí uno que pueda completar el cambio y correr las pruebas. Para un diagnóstico difícil o una migración con riesgo en producción, elegí un modelo más potente. En la CLI nativa, usá /model para ver las opciones disponibles."],
